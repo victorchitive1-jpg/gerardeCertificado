@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerador de Certidão e Declaração - Ensino Primario</title>
+    <title>Gerador de Certidão e Declaração - Escola Primária de Chitsongo</title>
 
     <!-- Configurações PWA -->
     <link rel="manifest" href="manifest.json">
@@ -734,11 +734,11 @@
     </div>
 
     <datalist id="opcoes_ef">
-        <option value="Não satisfatório">
-        <option value="Satisfatório">
-        <option value="Bom">
-        <option value="Muito Bom">
-        <option value="Excelente">
+        <option value="NS" label="Não Satisfatório">
+        <option value="S" label="Satisfatório">
+        <option value="B" label="Bom">
+        <option value="MB" label="Muito Bom">
+        <option value="E" label="Excelente">
     </datalist>
 
     <!-- PAINEL DE CONTROLO / FORMULÁRIO -->
@@ -799,7 +799,7 @@
                         <div class="form-group"><label>C. Sociais (0-20)</label><input type="text" id="c_cs" placeholder="Ex: 9 ou --"></div>
                         <div class="form-group"><label>Chichangana / L. Moçambicana (0-20)</label><input type="text" id="c_chichangana" placeholder="Ex: 10 ou --"></div>
                         <div class="form-group"><label>E. Visual e Ofícios (0-20)</label><input type="text" id="c_evo" placeholder="Ex: 12 ou --"></div>
-                        <div class="form-group"><label>E. Física (Nota ou Qualidade)</label><input type="text" id="c_ef" list="opcoes_ef" placeholder="Ex: Bom, 14 ou --"></div>
+                        <div class="form-group"><label>E. Física (Nota ou letra: NS/S/B/MB/E)</label><input type="text" id="c_ef" list="opcoes_ef" placeholder="Ex: 14, B, MB ou --"></div>
 
                         <div class="section-title">Dados Finais e Validação</div>
                         <div class="form-group">
@@ -816,12 +816,10 @@
                             <label>Resultado</label>
                             <select id="c_resultado">
                                 <option value="PROGRIDE" selected>PROGRIDE</option>
-                                <option value="Aprovada">Aprovada</option>
-                                <option value="Aprovado">Aprovado</option>
-                                <option value="Não Admitido">Não Admitido</option>
-                                <option value="Admitido">Admitido</option>
-                                <option value="Reprovada">Reprovada</option>
-                                <option value="Reprovado">Reprovado</option>
+                                <option value="Aprovado">Aprovado(a)</option>
+                                <option value="Não Admitido">Não Admitido(a)</option>
+                                <option value="Admitido">Admitido(a)</option>
+                                <option value="Reprovado">Reprovado(a)</option>
                             </select>
                         </div>
                         <div class="form-group"><label>Local e Data</label><input type="text" id="c_local_data" placeholder="Ex: Chitsongo, aos 03 de Dezembro de 2024"></div>
@@ -950,7 +948,7 @@
 
                         <div style="display: flex; gap: 8px;">
                             <input type="text" id="novo_disc_nome" placeholder="Nova Disciplina (Ex: Língua Inglesa)" style="flex: 2; padding: 6px;">
-                            <input type="text" id="novo_disc_nota" placeholder="Nota (0-20 ou Texto)" style="flex: 1; padding: 6px;">
+                            <input type="text" id="novo_disc_nota" placeholder="Nota (0-20 ou --)" style="flex: 1; padding: 6px;">
                             <button type="button" class="btn btn-secondary btn-sm" onclick="adicionarDisciplinaForm()">➕ Adicionar Disciplina</button>
                         </div>
                     </div>
@@ -969,12 +967,10 @@
                     <div class="form-group">
                         <label>Resultado</label>
                         <select id="in_resultado">
-                            <option value="Não Admitido" selected>Não Admitido</option>
-                            <option value="Aprovada">Aprovada</option>
-                            <option value="Aprovado">Aprovado</option>
-                            <option value="Admitido">Admitido</option>
-                            <option value="Reprovada">Reprovada</option>
-                            <option value="Reprovado">Reprovado</option>
+                            <option value="Não Admitido" selected>Não Admitido(a)</option>
+                            <option value="Aprovado">Aprovado(a)</option>
+                            <option value="Admitido">Admitido(a)</option>
+                            <option value="Reprovado">Reprovado(a)</option>
                             <option value="PROGRIDE">PROGRIDE</option>
                         </select>
                     </div>
@@ -1038,7 +1034,7 @@
 
                         <div style="display: flex; gap: 8px;">
                             <input type="text" id="novo_dec_disc_nome" placeholder="Nova Disciplina (Ex: Inglês)" style="flex: 2; padding: 6px;">
-                            <input type="text" id="novo_dec_disc_nota" placeholder="Nota (0-20 ou Texto)" style="flex: 1; padding: 6px;">
+                            <input type="text" id="novo_dec_disc_nota" placeholder="Nota (0-20 ou --)" style="flex: 1; padding: 6px;">
                             <button type="button" class="btn btn-secondary btn-sm" onclick="adicionarDisciplinaDecForm()">➕ Adicionar Disciplina</button>
                         </div>
                     </div>
@@ -1057,9 +1053,8 @@
                         <label>Resultado</label>
                         <select id="dec_resultado">
                             <option value="PROGRIDE" selected>PROGRIDE</option>
-                            <option value="Aprovado">Aprovado</option>
-                            <option value="Aprovada">Aprovada</option>
-                            <option value="Reprovado">Reprovado</option>
+                            <option value="Aprovado">Aprovado(a)</option>
+                            <option value="Reprovado">Reprovado(a)</option>
                         </select>
                     </div>
                     <div class="form-group"><label>Local e Data</label><input type="text" id="dec_local_data" value="Chitsongo, aos 03 de Dezembro de 2024"></div>
@@ -1093,7 +1088,7 @@
             <div class="doc-title">CERTIDÃO</div>
 
             <div class="body-text">
-                <span class="fill bold-field" id="out_directora">Laurinda Alberto Zavale Langa</span>, Directora da Escola Primária de Chitsongo, certifica em cumprimento do despacho exarado em requerimento que fica arquivado na secretaria desta escola, que <span class="fill bold-field" id="out_nome">Adolvina Da Arcenia Maússe</span>, do sexo <span class="fill" id="out_sexo">Feminino</span>, nascido(a) em <span class="fill" id="out_naturalidade">Mandlakazi</span>, no dia <span class="fill" id="out_data_nasc">15 de agosto de 2015</span>, filho(a) de <span class="fill" id="out_pai">--</span> e de <span class="fill" id="out_mae">Arcênia Maússe</span>, Concluiu nesta Escola a <span id="out_classe">6ª</span> classe do Ensino Primário no ano lectivo de <span class="fill" id="out_ano">2025</span> e obteve os seguintes resultados por disciplina:
+                <span class="fill bold-field" id="out_directora">Laurinda Alberto Zavale Langa</span>, Directora da Escola Primária de Chitsongo, certifica em cumprimento do despacho exarado em requerimento que fica arquivado na secretaria desta escola, que <span class="fill bold-field" id="out_nome">Adolvina Da Arcenia Maússe</span>, do sexo <span class="fill" id="out_sexo">Feminino</span>, <span id="out_nascido">nascido(a)</span> em <span class="fill" id="out_naturalidade">Mandlakazi</span>, no dia <span class="fill" id="out_data_nasc">15 de agosto de 2015</span>, <span id="out_filho">filho(a)</span> de <span class="fill" id="out_pai">--</span> e de <span class="fill" id="out_mae">Arcênia Maússe</span>, Concluiu nesta Escola a <span id="out_classe">6ª</span> classe do Ensino Primário no ano lectivo de <span class="fill" id="out_ano">2025</span> e obteve os seguintes resultados por disciplina:
             </div>
 
             <!-- Tabela de Notas Dinâmica -->
@@ -1113,7 +1108,7 @@
             </table>
 
             <div class="conclusao-text">
-                Com comportamento <span class="fill" id="out_comportamento">Bom</span> e resultado <span class="fill" id="out_resultado">Não Admitido</span> por ser verdade, manda passar a Presente Certidão que assina e autentica com o carimbo a tinta em uso nesta Instituição do Ensino.
+                Com comportamento <span class="fill bold-field" id="out_comportamento">Bom</span> e resultado <span class="fill bold-field" id="out_resultado">Não Admitido</span> por ser verdade, manda passar a Presente Certidão que assina e autentica com o carimbo a tinta em uso nesta Instituição do Ensino.
             </div>
 
             <div class="location-date" id="out_local_data">
@@ -1159,7 +1154,7 @@
             <div class="doc-title">DECLARAÇÃO DE NOTAS</div>
 
             <div class="body-text">
-                <span class="fill bold-field" id="dec_out_directora">Laurinda Alberto Zavale Langa</span>, Directora da Escola Primária de Chitsongo, declara em cumprimento do despacho exarado em requerimento que fica arquivado na secretaria desta escola, que <span class="fill bold-field" id="dec_out_nome">Adelino Israel Chacha</span>, do sexo <span class="fill" id="dec_out_sexo">Masculino</span>, nascido em <span class="fill" id="dec_out_naturalidade">Mandlakazi</span>, no dia <span class="fill" id="dec_out_data_nasc">14 de Março de 2014</span>, filho de <span class="fill" id="dec_out_pai">Israel Chacha</span> e de <span class="fill" id="dec_out_mae">Felista Vasco Daiamo</span>, prestou as avaliações da <span id="dec_out_classe">5ª</span> classe do Ensino Primário no ano lectivo de <span class="fill" id="dec_out_ano">2024</span> e obteve os seguintes resultados por disciplina:
+                <span class="fill bold-field" id="dec_out_directora">Laurinda Alberto Zavale Langa</span>, Directora da Escola Primária de Chitsongo, declara em cumprimento do despacho exarado em requerimento que fica arquivado na secretaria desta escola, que <span class="fill bold-field" id="dec_out_nome">Adelino Israel Chacha</span>, do sexo <span class="fill" id="dec_out_sexo">Masculino</span>, <span id="dec_out_nascido">nascido</span> em <span class="fill" id="dec_out_naturalidade">Mandlakazi</span>, no dia <span class="fill" id="dec_out_data_nasc">14 de Março de 2014</span>, <span id="dec_out_filho">filho</span> de <span class="fill" id="dec_out_pai">Israel Chacha</span> e de <span class="fill" id="dec_out_mae">Felista Vasco Daiamo</span>, prestou as avaliações da <span id="dec_out_classe">5ª</span> classe do Ensino Primário no ano lectivo de <span class="fill" id="dec_out_ano">2024</span> e obteve os seguintes resultados por disciplina:
             </div>
 
             <!-- Tabela Invisível de Disciplinas para Alinhamento Elegante -->
@@ -1168,7 +1163,7 @@
             </div>
 
             <div class="conclusao-text">
-                Com comportamento <span class="fill" id="dec_out_comportamento">Satisfatório</span> e resultado <span class="fill" id="dec_out_resultado">PROGRIDE</span>, por ser verdade, mandei passar a Presente Declaração que assino e autentico com o carimbo a tinta em uso nesta Instituição do Ensino.
+                Com comportamento <span class="fill bold-field" id="dec_out_comportamento">Satisfatório</span> e resultado <span class="fill bold-field" id="dec_out_resultado">PROGRIDE</span>, por ser verdade, mandei passar a Presente Declaração que assino e autentico com o carimbo a tinta em uso nesta Instituição do Ensino.
             </div>
 
             <div class="location-date" id="dec_out_local_data">
@@ -1346,6 +1341,119 @@
             return "--";
         }
 
+        /* Avaliação qualitativa: NS, S, B, MB, E (ou o nome por extenso) */
+        const QUALITATIVOS = {
+            'NS': 'Não Satisfatório',
+            'S': 'Satisfatório',
+            'B': 'Bom',
+            'MB': 'Muito Bom',
+            'E': 'Excelente'
+        };
+
+        function normalizarQualitativo(raw) {
+            const sigla = raw.toUpperCase().replace(/[.\s]/g, '');
+            if (QUALITATIVOS[sigla]) return sigla;
+            const limpo = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+            const porNome = {
+                'nao satisfatorio': 'NS',
+                'satisfatorio': 'S',
+                'bom': 'B',
+                'muito bom': 'MB',
+                'excelente': 'E'
+            };
+            return porNome[limpo] || null;
+        }
+
+        /* --- CONCORDÂNCIA DE GÉNERO (nascido/a, filho/a, Aprovado/a ...) --- */
+        function generoDe(sexo) {
+            const t = (sexo || '').toString().trim().toLowerCase();
+            if (t.startsWith('f')) return 'F';
+            if (t.startsWith('m')) return 'M';
+            return '';
+        }
+
+        function termosGenero(sexo) {
+            const g = generoDe(sexo);
+            return {
+                nascido: g === 'F' ? 'nascida' : (g === 'M' ? 'nascido' : 'nascido(a)'),
+                filho: g === 'F' ? 'filha' : (g === 'M' ? 'filho' : 'filho(a)')
+            };
+        }
+
+        function concordarResultado(res, sexo) {
+            const g = generoDe(sexo);
+            const txt = (res === null || res === undefined) ? '' : String(res);
+            if (!g) return txt;
+            return txt.replace(/\b(Aprovad|Admitid|Reprovad)[oa]\b/gi, (m, radical) => {
+                const vogal = g === 'F' ? 'a' : 'o';
+                return radical + (m === m.toUpperCase() ? vogal.toUpperCase() : vogal);
+            });
+        }
+
+        // Forma-base (masculina) usada nas listas de escolha
+        function resultadoBase(res) {
+            return concordarResultado(res, 'Masculino');
+        }
+
+        /* --- VALIDAÇÃO DE NOTAS: apenas inteiros de 0 a 20 (ou "--") ---
+           Educação Física aceita também as letras NS, S, B, MB, E. */
+        function eDisciplinaEF(nome, id) {
+            if (id === 'ef' || id === 'dec_ef') return true;
+            const n = (nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            return n.includes('fisica');
+        }
+
+        function validarNota(valor, permitirQualitativo) {
+            const v = (valor === null || valor === undefined) ? '' : String(valor).trim();
+            if (v === '' || v === '--') return { ok: true, valor: v };
+            if (/^\d{1,2}$/.test(v) && Number(v) >= 0 && Number(v) <= 20) {
+                return { ok: true, valor: String(Number(v)) };
+            }
+            if (permitirQualitativo) {
+                const sigla = normalizarQualitativo(v);
+                if (sigla) return { ok: true, valor: sigla };
+            }
+            return {
+                ok: false,
+                valor: v,
+                erro: permitirQualitativo
+                    ? 'Nota inválida: "' + v + '". Use um número inteiro de 0 a 20, uma letra (NS, S, B, MB, E) ou "--".'
+                    : 'Nota inválida: "' + v + '". Só são aceites números inteiros de 0 a 20 (ou "--").'
+            };
+        }
+
+        /* Campos de nota do formulário do aluno (cadastro) */
+        const CAMPOS_NOTA_ALUNO = [
+            { id: 'c_lp', nome: 'Português', ef: false },
+            { id: 'c_mat', nome: 'Matemática', ef: false },
+            { id: 'c_cn', nome: 'C. Naturais', ef: false },
+            { id: 'c_cs', nome: 'C. Sociais', ef: false },
+            { id: 'c_chichangana', nome: 'Chichangana', ef: false },
+            { id: 'c_evo', nome: 'E. Visual e Ofícios', ef: false },
+            { id: 'c_ef', nome: 'E. Física', ef: true }
+        ];
+
+        CAMPOS_NOTA_ALUNO.forEach(c => {
+            const el = document.getElementById(c.id);
+            if (!el) return;
+            if (!c.ef) el.maxLength = 2;
+            el.addEventListener('input', () => {
+                el.style.borderColor = validarNota(el.value, c.ef).ok ? '' : '#d32f2f';
+            });
+            el.addEventListener('change', () => {
+                const r = validarNota(el.value, c.ef);
+                if (!r.ok) {
+                    alert(c.nome + ' — ' + r.erro);
+                    el.value = '';
+                    el.style.borderColor = '';
+                    el.focus();
+                } else {
+                    el.value = r.valor;
+                    el.style.borderColor = '';
+                }
+            });
+        });
+
         function processarCampoValor(val) {
             let raw = (val || '').toString().trim();
             let num = parseFloat(raw);
@@ -1354,14 +1462,18 @@
                     isNumeric: true,
                     numVal: num,
                     numDisp: num.toString(),
-                    extenso: getExtenso(num)
+                    extenso: getExtenso(num),
+                    unidade: 'Valores'
                 };
             }
+            // Qualitativo: "--" nos valores (algarismos) e a avaliação por extenso
+            const sigla = normalizarQualitativo(raw);
             return {
                 isNumeric: false,
                 numVal: 0,
-                numDisp: "--",
-                extenso: raw || "--"
+                numDisp: sigla || "--",
+                extenso: sigla ? QUALITATIVOS[sigla] : (raw || "--"),
+                unidade: '--'
             };
         }
 
@@ -1403,8 +1515,15 @@
         }
 
         function atualizarNotaDisciplina(index, val) {
-            disciplinasCertificado[index].nota = val.trim();
-            atualizar();
+            const d = disciplinasCertificado[index];
+            const r = validarNota(val, eDisciplinaEF(d.nome, d.id));
+            if (!r.ok) {
+                alert(d.nome + ' — ' + r.erro);
+                renderTabelaDisciplinasForm();
+                return;
+            }
+            d.nota = r.valor || '--';
+            if (r.valor !== val.trim()) renderTabelaDisciplinasForm(); else atualizar();
         }
 
         function removerDisciplinaForm(index) {
@@ -1421,10 +1540,17 @@
                 return;
             }
 
+            const rNota = validarNota(notaInput.value, eDisciplinaEF(nomeInput.value, ''));
+            if (!rNota.ok) {
+                alert(rNota.erro);
+                notaInput.focus();
+                return;
+            }
+
             disciplinasCertificado.push({
                 id: 'custom_' + Date.now(),
                 nome: nomeInput.value.trim(),
-                nota: notaInput.value.trim() || '--',
+                nota: rNota.valor || '--',
                 ativa: true
             });
 
@@ -1471,8 +1597,15 @@
         }
 
         function atualizarNotaDisciplinaDec(index, val) {
-            disciplinasDeclaracao[index].nota = val.trim();
-            atualizarDeclaracao();
+            const d = disciplinasDeclaracao[index];
+            const r = validarNota(val, eDisciplinaEF(d.nome, d.id));
+            if (!r.ok) {
+                alert(d.nome + ' — ' + r.erro);
+                renderTabelaDisciplinasDecForm();
+                return;
+            }
+            d.nota = r.valor || '--';
+            if (r.valor !== val.trim()) renderTabelaDisciplinasDecForm(); else atualizarDeclaracao();
         }
 
         function removerDisciplinaDecForm(index) {
@@ -1489,10 +1622,17 @@
                 return;
             }
 
+            const rNota = validarNota(notaInput.value, eDisciplinaEF(nomeInput.value, ''));
+            if (!rNota.ok) {
+                alert(rNota.erro);
+                notaInput.focus();
+                return;
+            }
+
             disciplinasDeclaracao.push({
                 id: 'custom_dec_' + Date.now(),
                 nome: nomeInput.value.trim(),
-                nota: notaInput.value.trim() || '--',
+                nota: rNota.valor || '--',
                 ativa: true
             });
 
@@ -1516,6 +1656,9 @@
 
             document.getElementById('out_nome').innerText = document.getElementById('in_nome').value || '--';
             document.getElementById('out_sexo').innerText = document.getElementById('in_sexo').value || '--';
+            const gTermos = termosGenero(document.getElementById('in_sexo').value);
+            document.getElementById('out_nascido').innerText = gTermos.nascido;
+            document.getElementById('out_filho').innerText = gTermos.filho;
             document.getElementById('out_naturalidade').innerText = document.getElementById('in_naturalidade').value || '--';
             document.getElementById('out_data_nasc').innerText = document.getElementById('in_data_nasc').value || '--';
             document.getElementById('out_pai').innerText = document.getElementById('in_pai').value || '--';
@@ -1523,7 +1666,7 @@
             document.getElementById('out_classe').innerText = document.getElementById('in_classe').value || '6ª';
             document.getElementById('out_ano').innerText = document.getElementById('in_ano').value || '--';
             document.getElementById('out_comportamento').innerText = document.getElementById('in_comportamento').value || '--';
-            document.getElementById('out_resultado').innerText = document.getElementById('in_resultado').value || '--';
+            document.getElementById('out_resultado').innerText = concordarResultado(document.getElementById('in_resultado').value, document.getElementById('in_sexo').value) || '--';
 
             let localDataVal = document.getElementById('in_local_data').value.trim();
             if (localDataVal) {
@@ -1562,7 +1705,7 @@
                     <td>${escapeHtml(disc.nome)}</td>
                     <td class="center">${parsed.numDisp}</td>
                     <td class="center">${escapeHtml(parsed.extenso)}</td>
-                    <td class="center">Valores</td>
+                    <td class="center">${parsed.unidade}</td>
                 `;
                 tbodyNotas.appendChild(tr);
             });
@@ -1595,6 +1738,9 @@
 
             document.getElementById('dec_out_nome').innerText = document.getElementById('dec_nome').value || '--';
             document.getElementById('dec_out_sexo').innerText = document.getElementById('dec_sexo').value || '--';
+            const gTermosDec = termosGenero(document.getElementById('dec_sexo').value);
+            document.getElementById('dec_out_nascido').innerText = gTermosDec.nascido;
+            document.getElementById('dec_out_filho').innerText = gTermosDec.filho;
             document.getElementById('dec_out_naturalidade').innerText = document.getElementById('dec_naturalidade').value || '--';
             document.getElementById('dec_out_data_nasc').innerText = document.getElementById('dec_data_nasc').value || '--';
             document.getElementById('dec_out_pai').innerText = document.getElementById('dec_pai').value || '--';
@@ -1602,7 +1748,7 @@
             document.getElementById('dec_out_classe').innerText = document.getElementById('dec_classe').value || '5ª';
             document.getElementById('dec_out_ano').innerText = document.getElementById('dec_ano').value || '--';
             document.getElementById('dec_out_comportamento').innerText = document.getElementById('dec_comportamento').value || 'Satisfatório';
-            document.getElementById('dec_out_resultado').innerText = document.getElementById('dec_resultado').value || 'PROGRIDE';
+            document.getElementById('dec_out_resultado').innerText = concordarResultado(document.getElementById('dec_resultado').value, document.getElementById('dec_sexo').value) || 'PROGRIDE';
 
             document.getElementById('dec_out_local_data').innerText = document.getElementById('dec_local_data').value || `${dist}, aos 03 de Dezembro de 2024`;
             document.getElementById('dec_out_extraido').innerText = extraidoProf || '______________________________';
@@ -1642,7 +1788,9 @@
                 } else {
                     tr.innerHTML = `
                         <td class="disc-nome">${escapeHtml(item.nome)}</td>
-                        <td colspan="3">${escapeHtml(item.nota || 'Bom')}</td>
+                        <td class="disc-num">(${escapeHtml(parsed.numDisp)})</td>
+                        <td class="disc-extenso">${escapeHtml(parsed.extenso)}</td>
+                        <td class="disc-unidade">--</td>
                     `;
                 }
                 tbody.appendChild(tr);
@@ -1956,7 +2104,7 @@
                     <td style="text-align:center;">${escapeHtml(a.ef || '--')}</td>
                     <td>${escapeHtml(a.comportamento)}</td>
                     <td style="text-align:center; font-weight:bold;">${calcMedia(a)}</td>
-                    <td>${escapeHtml(a.resultado)}</td>
+                    <td>${escapeHtml(concordarResultado(a.resultado, a.sexo))}</td>
                     <td style="text-align:center;">${formatarStatusEmissao(a.certidao_emitida)}</td>
                     <td style="text-align:center;">${formatarStatusEmissao(a.declaracao_emitida)}</td>
                     <td style="text-align:center; font-size:11px;" title="${a.criado_em ? 'Criado em: ' + escapeHtml(formatarDataHoraCurta(new Date(a.criado_em))) : ''}">${a.atualizado_em ? escapeHtml(formatarDataHoraCurta(new Date(a.atualizado_em))) : '—'}</td>
@@ -2037,6 +2185,17 @@
                 return;
             }
 
+            for (const c of CAMPOS_NOTA_ALUNO) {
+                const r = validarNota(dados[c.id.replace('c_', '')], c.ef);
+                if (!r.ok) {
+                    alert(c.nome + ' — ' + r.erro);
+                    const el = document.getElementById(c.id);
+                    if (el) el.focus();
+                    return;
+                }
+                dados[c.id.replace('c_', '')] = r.valor;
+            }
+
             const duplicado = encontrarPossivelDuplicado(dados.nome, editingId);
             if (duplicado) {
                 const continuar = confirm(`Já existe um aluno com nome semelhante cadastrado:\n"${duplicado.nome}" (${duplicado.classe || '--'}, ${duplicado.ano || '--'})\n\nDeseja continuar e guardar mesmo assim?`);
@@ -2089,7 +2248,7 @@
             document.getElementById('c_evo').value = a.evo || '';
             document.getElementById('c_ef').value = a.ef || '';
             document.getElementById('c_comportamento').value = a.comportamento || 'Satisfatório';
-            document.getElementById('c_resultado').value = a.resultado || 'PROGRIDE';
+            document.getElementById('c_resultado').value = resultadoBase(a.resultado || 'PROGRIDE');
             document.getElementById('c_local_data').value = a.local_data || (a.data_emissao ? `${a.distrito || (prof ? prof.distrito : 'Chitsongo')}, aos ${a.data_emissao}` : '');
             document.getElementById('c_data_emissao').value = a.data_emissao || '';
             document.getElementById('c_extraido').value = a.extraido || (prof ? prof.nome : '');
@@ -2147,7 +2306,7 @@
                         <td>${escapeHtml(d.nome)}</td>
                         <td class="center">${parsed.numDisp}</td>
                         <td class="center">${escapeHtml(parsed.extenso)}</td>
-                        <td class="center">Valores</td>
+                        <td class="center">${parsed.unidade}</td>
                     </tr>`;
             });
 
@@ -2180,7 +2339,7 @@
                 ${numero ? `<div class="registo-numero">Nº ${escapeHtml(String(numero).padStart(4, '0'))}/${new Date().getFullYear()}</div>` : ''}
 
                 <div class="body-text">
-                    <span class="fill bold-field">${escapeHtml(a.directora || 'Laurinda Alberto Zavale Langa')}</span>, Directora da Escola, certifica em cumprimento do despacho exarado em requerimento que fica arquivado na secretaria desta escola, que <span class="fill bold-field">${escapeHtml(a.nome)}</span>, do sexo <span class="fill">${escapeHtml(a.sexo)}</span>, nascido(a) em <span class="fill">${escapeHtml(a.naturalidade || '--')}</span>, no dia <span class="fill">${escapeHtml(a.data_nasc || '--')}</span>, filho(a) de <span class="fill">${escapeHtml(a.pai || '--')}</span> e de <span class="fill">${escapeHtml(a.mae || '--')}</span>, Concluiu nesta Escola a ${escapeHtml(a.classe || '6ª')} classe do Ensino Primário no ano lectivo de <span class="fill">${escapeHtml(a.ano || '2025')}</span> e obteve os seguintes resultados por disciplina:
+                    <span class="fill bold-field">${escapeHtml(a.directora || 'Laurinda Alberto Zavale Langa')}</span>, Directora da Escola, certifica em cumprimento do despacho exarado em requerimento que fica arquivado na secretaria desta escola, que <span class="fill bold-field">${escapeHtml(a.nome)}</span>, do sexo <span class="fill">${escapeHtml(a.sexo)}</span>, ${termosGenero(a.sexo).nascido} em <span class="fill">${escapeHtml(a.naturalidade || '--')}</span>, no dia <span class="fill">${escapeHtml(a.data_nasc || '--')}</span>, ${termosGenero(a.sexo).filho} de <span class="fill">${escapeHtml(a.pai || '--')}</span> e de <span class="fill">${escapeHtml(a.mae || '--')}</span>, Concluiu nesta Escola a ${escapeHtml(a.classe || '6ª')} classe do Ensino Primário no ano lectivo de <span class="fill">${escapeHtml(a.ano || '2025')}</span> e obteve os seguintes resultados por disciplina:
                 </div>
 
                 <table class="table-notas">
@@ -2199,7 +2358,7 @@
                 </table>
 
                 <div class="conclusao-text">
-                    Com comportamento <span class="fill">${escapeHtml(a.comportamento || 'Bom')}</span> e resultado <span class="fill">${escapeHtml(a.resultado)}</span> por ser verdade, manda passar a Presente Certidão que assina e autentica com o carimbo a tinta em uso nesta Instituição do Ensino.
+                    Com comportamento <span class="fill bold-field">${escapeHtml(a.comportamento || 'Bom')}</span> e resultado <span class="fill bold-field">${escapeHtml(concordarResultado(a.resultado, a.sexo))}</span> por ser verdade, manda passar a Presente Certidão que assina e autentica com o carimbo a tinta em uso nesta Instituição do Ensino.
                 </div>
 
                 <div class="location-date">
@@ -2269,7 +2428,9 @@
                     rowsHtml += `
                         <tr>
                             <td class="disc-nome">${escapeHtml(item.nome)}</td>
-                            <td colspan="3">${escapeHtml(item.nota)}</td>
+                            <td class="disc-num">(${escapeHtml(parsed.numDisp)})</td>
+                            <td class="disc-extenso">${escapeHtml(parsed.extenso)}</td>
+                            <td class="disc-unidade">--</td>
                         </tr>`;
                 }
             });
@@ -2304,13 +2465,13 @@
                 ${numero ? `<div class="registo-numero">Nº ${escapeHtml(String(numero).padStart(4, '0'))}/${new Date().getFullYear()}</div>` : ''}
 
                 <div class="body-text">
-                    <span class="fill bold-field">${escapeHtml(a.directora || 'Laurinda Alberto Zavale Langa')}</span>, Directora da Escola Primária de Chitsongo, declara em cumprimento do despacho exarado em requerimento que fica arquivado na secretaria desta escola, que <span class="fill bold-field">${escapeHtml(a.nome)}</span>, do sexo <span class="fill">${escapeHtml(a.sexo)}</span>, nascido em <span class="fill">${escapeHtml(a.naturalidade || '--')}</span>, no dia <span class="fill">${escapeHtml(a.data_nasc || '--')}</span>, filho de <span class="fill">${escapeHtml(a.pai || '--')}</span> e de <span class="fill">${escapeHtml(a.mae || '--')}</span>, prestou as avaliações da <span class="fill">${escapeHtml(a.classe || '5ª')}</span> classe do Ensino Primário no ano lectivo de <span class="fill">${escapeHtml(a.ano || '2024')}</span> e obteve os seguintes resultados por disciplina:
+                    <span class="fill bold-field">${escapeHtml(a.directora || 'Laurinda Alberto Zavale Langa')}</span>, Directora da Escola Primária de Chitsongo, declara em cumprimento do despacho exarado em requerimento que fica arquivado na secretaria desta escola, que <span class="fill bold-field">${escapeHtml(a.nome)}</span>, do sexo <span class="fill">${escapeHtml(a.sexo)}</span>, ${termosGenero(a.sexo).nascido} em <span class="fill">${escapeHtml(a.naturalidade || '--')}</span>, no dia <span class="fill">${escapeHtml(a.data_nasc || '--')}</span>, ${termosGenero(a.sexo).filho} de <span class="fill">${escapeHtml(a.pai || '--')}</span> e de <span class="fill">${escapeHtml(a.mae || '--')}</span>, prestou as avaliações da <span class="fill">${escapeHtml(a.classe || '5ª')}</span> classe do Ensino Primário no ano lectivo de <span class="fill">${escapeHtml(a.ano || '2024')}</span> e obteve os seguintes resultados por disciplina:
                 </div>
 
                 <div class="declaracao-notas-list">${tableHtml}</div>
 
                 <div class="conclusao-text">
-                    Com comportamento <span class="fill">${escapeHtml(a.comportamento || 'Satisfatório')}</span> e resultado <span class="fill">${escapeHtml(a.resultado || 'PROGRIDE')}</span>, por ser verdade, mandei passar a Presente Declaração que assino e autentico com o carimbo a tinta em uso nesta Instituição do Ensino.
+                    Com comportamento <span class="fill bold-field">${escapeHtml(a.comportamento || 'Satisfatório')}</span> e resultado <span class="fill bold-field">${escapeHtml(concordarResultado(a.resultado || 'PROGRIDE', a.sexo))}</span>, por ser verdade, mandei passar a Presente Declaração que assino e autentico com o carimbo a tinta em uso nesta Instituição do Ensino.
                 </div>
 
                 <div class="location-date">
@@ -2524,10 +2685,31 @@
                             return;
                         }
 
+                        // Validação das notas: inválidas passam a "--"
+                        const avisosNotas = [];
+                        novosAlunos.forEach(a => {
+                            CAMPOS_NOTA_ALUNO.forEach(c => {
+                                const chave = c.id.replace('c_', '');
+                                const r = validarNota(a[chave], c.ef);
+                                if (r.ok) {
+                                    a[chave] = r.valor || '--';
+                                } else {
+                                    avisosNotas.push(`${a.nome} — ${c.nome}: "${a[chave]}"`);
+                                    a[chave] = '--';
+                                }
+                            });
+                        });
+
                         alunos = alunos.concat(novosAlunos);
                         saveAlunos();
                         renderTabela();
-                        alert(`${novosAlunos.length} aluno(s) importado(s) do Excel com sucesso!`);
+                        let msgImp = `${novosAlunos.length} aluno(s) importado(s) do Excel com sucesso!`;
+                        if (avisosNotas.length) {
+                            msgImp += `\n\n${avisosNotas.length} nota(s) inválida(s) foram substituídas por "--" (só se aceitam inteiros de 0 a 20; E. Física aceita também NS, S, B, MB, E):\n` +
+                                avisosNotas.slice(0, 10).join('\n') +
+                                (avisosNotas.length > 10 ? `\n... e mais ${avisosNotas.length - 10}.` : '');
+                        }
+                        alert(msgImp);
                     } catch (err) {
                         alert('Erro ao ler a planilha Excel: ' + err.message);
                     }
@@ -2669,7 +2851,7 @@
             }
 
             document.getElementById('in_comportamento').value = a.comportamento || 'Bom';
-            document.getElementById('in_resultado').value = a.resultado || 'Não Admitido';
+            document.getElementById('in_resultado').value = resultadoBase(a.resultado || 'Não Admitido');
             document.getElementById('in_local_data').value = a.local_data || (a.data_emissao ? `${prof ? prof.distrito : (a.distrito || 'Chitsongo')}, aos ${a.data_emissao}` : 'Chitsongo, aos 27 de Julho de 2026');
             document.getElementById('in_data_emissao').value = a.data_emissao || '';
             document.getElementById('in_extraido').value = (prof && prof.nome) ? prof.nome : (a.extraido || '');
@@ -2716,7 +2898,7 @@
             }
 
             document.getElementById('dec_comportamento').value = a.comportamento || 'Satisfatório';
-            document.getElementById('dec_resultado').value = a.resultado || 'PROGRIDE';
+            document.getElementById('dec_resultado').value = resultadoBase(a.resultado || 'PROGRIDE');
             document.getElementById('dec_local_data').value = a.local_data || `${prof ? prof.distrito : (a.distrito || 'Chitsongo')}, aos 03 de Dezembro de 2024`;
             document.getElementById('dec_extraido').value = (prof && prof.nome) ? prof.nome : (a.extraido || '');
             document.getElementById('dec_conferido').value = a.conferido || '';
