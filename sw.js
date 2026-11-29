@@ -1,11 +1,11 @@
-const CACHE_NAME = 'chitsongo-v3.12'; // Altere apenas este valor a cada nova atualização
+const CACHE_NAME = 'chitsongo-v3.11'; // Altere apenas este valor a cada nova atualização
 
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './Emblema.svg',
-  './xlsx.full.min.js'
+  './Emblema.svg'
+  // Lembre-se de adicionar aqui o ficheiro do SheetJS se quiser suporte 100% offline
 ];
 
 // Instalação do Service Worker
