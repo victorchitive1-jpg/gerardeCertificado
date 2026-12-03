@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chitsongo-v3.12'; // Altere apenas este valor a cada nova atualização
+const CACHE_NAME = 'chitsongo-v3.13'; // Altere apenas este valor a cada nova atualização
 
 const ASSETS = [
   './',
@@ -35,4 +35,3 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.match(e.request).then((res) => res || fetch(e.request))
   );
-});
