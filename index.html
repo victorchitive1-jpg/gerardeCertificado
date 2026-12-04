@@ -744,6 +744,7 @@
     <!-- PAINEL DE CONTROLO / FORMULÁRIO -->
     <div class="no-print">
         <h2>SISTEMA DE EMISSÃO DE CERTIDÕES E DECLARAÇÕES</h2>
+        <p style="font-size: 12px; color: #888; margin: 0 0 6px;">Versão <b id="appVersion">v3.14</b> · <a href="#" onclick="forcarActualizacao(); return false;">🔄 Forçar actualização</a></p>
         <p style="font-size: 13px; color: #666;">Importe tabelas Excel ou cadastre os alunos. Arraste e solte o ficheiro em qualquer lugar desta tela.</p>
 
         <div class="tabs">
@@ -1369,6 +1370,35 @@
                 : new Promise(res => { if (img.complete) res(); else { img.onload = img.onerror = res; } })));
             const limite = new Promise(res => setTimeout(res, 4000));
             Promise.race([Promise.all(esperar), limite]).then(() => setTimeout(() => window.print(), 150));
+        }
+
+        // Emblema embutido também nas pré-visualizações (não depende do ficheiro Emblema.svg)
+        document.querySelectorAll('img.emblem').forEach(img => { img.src = EMBLEMA_SRC; });
+
+        /* --- ACTUALIZAÇÃO FORÇADA (útil no telemóvel) --- */
+        const APP_VERSION = 'v3.14';
+        document.getElementById('appVersion').textContent = APP_VERSION;
+
+        async function forcarActualizacao() {
+            if (!confirm('Vai descarregar a versão mais recente do sistema.\nOs dados dos alunos NÃO são apagados.\n\nContinuar?')) return;
+            try {
+                if ('serviceWorker' in navigator) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map(r => r.unregister()));
+                }
+            } catch (e) {}
+            try {
+                if (window.caches) {
+                    const chaves = await caches.keys();
+                    await Promise.all(chaves.map(k => caches.delete(k)));
+                }
+            } catch (e) {}
+            location.href = location.pathname + '?v=' + Date.now();
+        }
+
+        // Limpa o "?v=..." do endereço depois de actualizar
+        if (location.search.indexOf('v=') !== -1) {
+            history.replaceState(null, '', location.pathname);
         }
 
         /* --- DATA DE EMISSÃO AUTOMÁTICA (sempre o dia de hoje) --- */
@@ -2976,7 +3006,12 @@
             });
 
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').then((reg) => reg.update()).catch(err => console.log('Erro SW:', err));
+                navigator.serviceWorker.register('./sw.js').then((reg) => {
+                    reg.update();
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.visibilityState === 'visible') reg.update();
+                    });
+                }).catch(err => console.log('Erro SW:', err));
             });
         }
 

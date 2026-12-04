@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualizar sistema</title>
+<style>
+  body{font-family:Arial,sans-serif;text-align:center;padding:40px 20px;color:#222}
+  button{font-size:18px;padding:14px 22px;border:0;border-radius:8px;background:#1F4E78;color:#fff}
+  p{color:#555}
+</style>
+</head>
+<body>
+  <h2>🔄 Actualizar o sistema</h2>
+  <p>Limpa a versão antiga guardada no telemóvel e abre a versão mais recente.<br>Os dados dos alunos <b>não</b> são apagados.</p>
+  <button id="b">Actualizar agora</button>
+  <p id="m"></p>
+<script>
+async function limpar() {
+  document.getElementById('m').textContent = 'A actualizar...';
+  try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } catch (e) {}
+  try { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch (e) {}
+  location.href = './index.html?v=' + Date.now();
+}
+document.getElementById('b').addEventListener('click', limpar);
+</script>
+</body>
+</html>
